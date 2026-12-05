@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: agile-tracker
+  datasource: 
+    url: jdbc:mysql://localhost:3306/agile_tracker
+    username: root
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    table: flyway_schema_history
+    clean-disabled: false
+  jpa:
+    show-sql: true
+  data:
+    web:
+      pageable:
+        max-page-size: 20
+        default-page-size: 5
+
+jwt:
+  secret: ${JWT_SECRET}
+  access-token-expiration: 7200
+  refresh-token-expiration: 604800
