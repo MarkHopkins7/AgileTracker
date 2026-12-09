@@ -48,7 +48,9 @@ Records are soft-deleted (`is_deleted` and `deleted_at`) instead of being remove
 ### Prerequisites
 
 - Java 21
-- MySQL 8 running on `localhost:3306`
+- MySQL 8 running on `localhost:3306`, with a password set for the `root` user
+
+> On Linux, MySQL's `root` user often signs in through the operating system instead of a password. If so, set one first: `sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY 'your-password';"`
 
 ### 1. Create the database
 
@@ -65,21 +67,41 @@ Flyway creates the tables and loads sample data the first time the app starts.
 | `DB_PASSWORD` | Password for the MySQL `root` user |
 | `JWT_SECRET` | Random string of at least 32 characters used to sign tokens |
 
-To generate a JWT secret in PowerShell:
+Set them in the same terminal you'll run the app from.
+
+**Windows (PowerShell):**
 
 ```powershell
-$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
+$env:DB_PASSWORD = "your-mysql-password"
+$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+$env:JWT_SECRET = [Convert]::ToBase64String($b)
 ```
 
-The database URL and username default to `jdbc:mysql://localhost:3306/agile_tracker` and `root` (see `src/main/resources/application.yaml`).
+**Mac or Linux:**
+
+```bash
+export DB_PASSWORD='your-mysql-password'
+export JWT_SECRET="$(openssl rand -base64 32)"
+```
+
+These last only for the current terminal session. The database URL and username default to `jdbc:mysql://localhost:3306/agile_tracker` and `root` (see `src/main/resources/application.yaml`).
 
 ### 3. Run the app
 
+**Windows (PowerShell):**
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+**Mac or Linux:**
+
 ```bash
+chmod +x mvnw   # only needed the first time, if you get "Permission denied"
 ./mvnw spring-boot:run
 ```
 
-The API runs at `http://localhost:8080`.
+The first run downloads Maven and the project's dependencies, so it takes a few minutes. The API runs at `http://localhost:8080`.
 
 ### 4. Log in
 
@@ -120,7 +142,7 @@ Content-Type: application/json
 { "name": "Jane Doe", "email": "jane@example.com", "password": "Password1" }
 ```
 
-New users get the read-only `VIEWER` role. An admin can change it with `PATCH /api/users/{id}/role`. Roles are stored in the token, so log in again after a role change.
+New users get the read-only `VIEWER` role, so they can't create, update or delete anything, including their own profile, until an admin changes their role with `PATCH /api/users/{id}/role`. Roles are stored in the token, so log in again after a role change.
 
 > The sample accounts and their shared password are for local development only.
 
@@ -152,9 +174,9 @@ All endpoints except login, logout and sign-up require an `Authorization: Bearer
 | `GET` | `/api/users` | List users (optional `?keyword=` search by name) |
 | `GET` | `/api/users/{id}` | Get a user |
 | `POST` | `/api/users` | Sign up (no token required) |
-| `PATCH` | `/api/users/{id}` | Update name or email |
+| `PATCH` | `/api/users/{id}` | Update name or email (not available to `VIEWER`) |
 | `PATCH` | `/api/users/{id}/role` | Change a user's role (admin only) |
-| `DELETE` | `/api/users/{id}` | Delete your own account (admins can delete any) |
+| `DELETE` | `/api/users/{id}` | Delete your own account (admins can delete any; not available to `VIEWER`) |
 
 ### Projects
 
