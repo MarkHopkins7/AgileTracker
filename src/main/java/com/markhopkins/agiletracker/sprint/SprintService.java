@@ -40,7 +40,7 @@ public class SprintService {
     }
 
     public SprintResponse getSprintById(Long id) {
-        return sprintMapper.toSprintResponse(sprintRepository.findById(id)
+        return sprintMapper.toSprintResponse(sprintRepository.findSprintById(id)
                 .orElseThrow(() -> new SprintNotFoundException(id)));
     }
 
