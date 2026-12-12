@@ -32,7 +32,7 @@ public class IssueService {
         private final UserRepository userRepository;
         private final SprintRepository sprintRepository;
 
-        public IssueResponse findIssueById(Long id) {
+        public IssueResponse getIssueById(Long id) {
                 return issueMapper.toIssueResponse(issueRepository.findIssueById(id)
                                 .orElseThrow(() -> new IssueNotFoundException(id)));
         }

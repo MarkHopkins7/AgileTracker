@@ -43,8 +43,8 @@ public class SprintController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<SprintResponse> findSprintById(@PathVariable Long id) {
-        return ResponseEntity.ok(sprintService.findSprintById(id));
+    public ResponseEntity<SprintResponse> getSprintById(@PathVariable Long id) {
+        return ResponseEntity.ok(sprintService.getSprintById(id));
     }
     
     @PostMapping

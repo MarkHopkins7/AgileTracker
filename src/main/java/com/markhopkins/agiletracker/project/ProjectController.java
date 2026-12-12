@@ -40,8 +40,8 @@ public class ProjectController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProjectResponse> FindProjectById(@PathVariable Long id) {
-        return ResponseEntity.ok(projectService.findProjectById(id));
+    public ResponseEntity<ProjectResponse> getProjectById(@PathVariable Long id) {
+        return ResponseEntity.ok(projectService.getProjectById(id));
     }
 
     @PostMapping()
