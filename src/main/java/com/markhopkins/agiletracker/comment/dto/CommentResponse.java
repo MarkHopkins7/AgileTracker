@@ -1,17 +1,18 @@
 package com.markhopkins.agiletracker.comment.dto;
 
 import java.time.LocalDateTime;
+import com.markhopkins.agiletracker.user.dto.UserResponse;
 
 import lombok.Data;
 
 @Data 
 public class CommentResponse {
     private Long id;
-    private Long issue_id;
-    private Long author_id;
+    private Long issueId;
+    private UserResponse author;
     private String message;
-    private Boolean is_deleted;
-    private LocalDateTime deleted_at;
-    private LocalDateTime created_at;
-    private LocalDateTime updated_at;
+    private Boolean isDeleted;
+    private LocalDateTime deletedAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }
