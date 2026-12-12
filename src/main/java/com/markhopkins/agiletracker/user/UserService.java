@@ -72,7 +72,7 @@ public class UserService implements UserDetailsService{
         }
     }
 
-    public UserResponse findUserById(Long id) {
+    public UserResponse getUserById(Long id) {
         return userMapper.toUserResponse(
                 userRepository.findUserById(id)
                         .orElseThrow(() -> new UserNotFoundException(id)));

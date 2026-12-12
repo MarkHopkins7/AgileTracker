@@ -36,8 +36,8 @@ public class IssueController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<IssueResponse> findIssueById(@PathVariable Long id) {
-        return ResponseEntity.ok(issueService.findIssueById(id));
+    public ResponseEntity<IssueResponse> getIssueById(@PathVariable Long id) {
+        return ResponseEntity.ok(issueService.getIssueById(id));
     }
 
     @PostMapping

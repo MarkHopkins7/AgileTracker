@@ -36,7 +36,7 @@ public class ProjectService {
                                 .toList();
         }
 
-        public ProjectResponse findProjectById(Long id) {
+        public ProjectResponse getProjectById(Long id) {
                 return projectMapper.toProjectResponse(projectRepository.findProjectById(id)
                                 .orElseThrow(() -> new ProjectNotFoundException(id)));
         }

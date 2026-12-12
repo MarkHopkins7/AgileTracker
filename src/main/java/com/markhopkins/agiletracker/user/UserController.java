@@ -64,8 +64,8 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponse> findUserById(@PathVariable @Positive(message = "Invalid id") Long id) {
-        return ResponseEntity.ok(userService.findUserById(id));
+    public ResponseEntity<UserResponse> getUserById(@PathVariable @Positive(message = "Invalid id") Long id) {
+        return ResponseEntity.ok(userService.getUserById(id));
     }
 
     @PatchMapping("/{id}")
