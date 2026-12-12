@@ -9,6 +9,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.markhopkins.agiletracker.comment.dto.CommentResponse;
+import com.markhopkins.agiletracker.comment.exception.CommentNotFoundException;
 import com.markhopkins.agiletracker.issue.exception.IssueNotFoundException;
 import com.markhopkins.agiletracker.project.exception.ProjectHasActiveSprintsException;
 import com.markhopkins.agiletracker.project.exception.ProjectNotFoundException;
@@ -44,6 +46,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ProjectNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleProjectNotFound(ProjectNotFoundException exception){
+        return buildErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
+
+    @ExceptionHandler (CommentNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleCommentNotFound(CommentNotFoundException exception){
         return buildErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
