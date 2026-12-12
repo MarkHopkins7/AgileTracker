@@ -32,4 +32,6 @@ public interface IssueRepository extends JpaRepository<Issue,Long>{
     })
     @Query("SELECT i FROM Issue i WHERE i.isDeleted = false AND i.sprint.id = :sprintId")
     List<Issue> findIssuesBySprintId(@Param("sprintId") Long sprintId);
+
+    boolean existsByIdAndIsDeletedFalse(Long id);
 }
