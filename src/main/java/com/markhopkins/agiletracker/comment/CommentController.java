@@ -19,7 +19,7 @@ public class CommentController {
     private final CommentService commentService;
 
     @GetMapping("/{id}")
-    public ResponseEntity<CommentResponse> findCommentById(@PathVariable Long id) {
-        return ResponseEntity.ok(commentService.findCommentById(id));
+    public ResponseEntity<CommentResponse> getCommentById(@PathVariable Long id) {
+        return ResponseEntity.ok(commentService.getCommentById(id));
     }
 }

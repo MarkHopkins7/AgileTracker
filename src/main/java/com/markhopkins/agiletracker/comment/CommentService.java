@@ -13,7 +13,7 @@ public class CommentService {
     private final CommentRepository commentRepository;
     private final CommentMapper commentMapper;
 
-    public CommentResponse findCommentById(Long id){
+    public CommentResponse getCommentById(Long id){
         return commentMapper.toCommentResponse(commentRepository.findCommentById(id)
         .orElseThrow(() -> new CommentNotFoundException(id)));
     }
