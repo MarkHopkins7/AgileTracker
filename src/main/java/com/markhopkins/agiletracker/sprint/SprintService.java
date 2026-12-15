@@ -31,9 +31,8 @@ public class SprintService {
     }
 
     public void deleteSprint(Long id) {
-        var sprint = sprintRepository.findById(id)
+        var sprint = sprintRepository.findSprintById(id)
                 .orElseThrow(() -> new SprintNotFoundException(id));
-        // check for any issues if exists then cannot delete
         sprint.setIsDeleted(true);
         sprint.setDeletedAt(LocalDateTime.now());
         sprintRepository.save(sprint);

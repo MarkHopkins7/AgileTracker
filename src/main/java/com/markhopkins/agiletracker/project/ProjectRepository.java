@@ -13,7 +13,7 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     Boolean existsByOwnerIdAndIsDeletedFalse(Long ownerId);
 
     @EntityGraph(attributePaths = "owner")
-    @Query("SELECT p FROM Project p WHERE p.isDeleted = false AND p.owner.id = :id")
+    @Query("SELECT p FROM Project p WHERE p.isDeleted = false AND p.owner.id = :id and p.owner.isDeleted = false")
     List<Project> findAllByOwnerId(@Param("id") Long id);
 
     @EntityGraph(attributePaths = "owner")

@@ -23,4 +23,6 @@ public interface SprintRepository extends JpaRepository<Sprint, Long> {
     @EntityGraph(attributePaths = {"project", "project.owner"})
     @Query("SELECT s FROM Sprint s WHERE s.isDeleted = false AND s.id = :id")
     Optional<Sprint> findSprintById(@Param("id") Long id);
+
+    boolean existsByIdAndIsDeletedFalse(Long id);
 }

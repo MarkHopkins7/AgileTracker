@@ -24,6 +24,9 @@ public class ProjectService {
         private final SprintRepository sprintRepository;
 
         public List<ProjectResponse> findProjectsByOwnerId(Long id) {
+                if (!userRepository.existsByIdAndIsDeletedFalse(id)) {
+                        throw new UserNotFoundException(id);
+                }
                 return projectRepository.findAllByOwnerId(id).stream().map(projectMapper::toProjectResponse).toList();
         }
 
@@ -42,7 +45,7 @@ public class ProjectService {
         }
 
         public ProjectResponse createProject(ProjectRequest request) {
-                var owner = userRepository.findById(request.getOwnerId())
+                var owner = (userRepository.findUserById(request.getOwnerId()))
                                 .orElseThrow(() -> new UserNotFoundException(request.getOwnerId()));
 
                 return projectMapper.toProjectResponse(
@@ -57,7 +60,7 @@ public class ProjectService {
         }
 
         public void deleteProject(Long id) {
-                var project = projectRepository.findById(id)
+                var project = projectRepository.findProjectById(id)
                                 .orElseThrow(() -> new ProjectNotFoundException(id));
                 if (sprintRepository.existsByProjectIdAndIsDeletedFalse(id)) {
                         throw new ProjectHasActiveSprintsException(id);

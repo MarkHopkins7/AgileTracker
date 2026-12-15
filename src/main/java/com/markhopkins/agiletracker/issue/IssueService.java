@@ -39,6 +39,9 @@ public class IssueService {
 
         public List<IssueResponse> findAllIssues(Long sprintId) {
                 if (sprintId != null) {
+                        if (!sprintRepository.existsByIdAndIsDeletedFalse(sprintId)) {
+                                throw new SprintNotFoundException(sprintId);
+                        }
                         return issueRepository.findIssuesBySprintId(sprintId).stream().map(issueMapper::toIssueResponse).toList();
                 }
                 return issueRepository.findAllActive().stream().map(issueMapper::toIssueResponse).toList();
